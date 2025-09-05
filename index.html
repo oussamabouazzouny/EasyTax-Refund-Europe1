@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EasyTax Refund Europe - Demande de Remboursement</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <script type="text/javascript"
+        src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js">
+    </script>
+
+    <style>
+        /* --- Vos styles CSS restent inchangés --- */
+        :root {
+            --primary-color: #0e233a;
+            --secondary-color: #004aad;
+            --text-dark: #333;
+            --text-light: #555;
+            --background-light: #faf8f4;
+            --border-color: #faf8f4;
+            --gradient-background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            --shadow-sm: 0 4px 15px rgba(0,0,0,0.08);
+            --shadow-md: 0 10px 30px rgba(0,0,0,0.1);
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: 'Poppins', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.7;
+            background: var(--gradient-background);
+            color: var(--text-dark);
+        }
+        .container { max-width: 850px; margin: 0 auto; padding: 20px; }
+        nav {
+            background: #faf8f4;
+            backdrop-filter: blur(10px);
+            padding: 10px 25px;
+            border-radius: 50px;
+            margin-bottom: 30px;
+            box-shadow: var(--shadow-md);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 15px;
+            z-index: 100;
+            transition: all 0.3s ease;
+        }
+        nav .nav-brand img { height: 40px; }
+        nav .nav-links { display: flex; align-items: center; }
+        nav .nav-links a {
+            color: var(--text-light);
+            text-decoration: none;
+            margin-left: 30px;
+            font-weight: 500;
+            transition: color 0.3s ease;
+            position: relative;
+            padding-bottom: 5px;
+        }
+        nav .nav-links a::after {
+            content: ''; position: absolute; width: 0; height: 2px;
+            bottom: 0; left: 0; background-color: var(--secondary-color);
+            transition: width 0.3s ease;
+        }
+        nav .nav-links a:hover { color: var(--secondary-color); }
+        nav .nav-links a:hover::after { width: 100%; }
+        .hamburger { display: none; cursor: pointer; flex-direction: column; gap: 5px; }
+        .hamburger .bar { width: 25px; height: 3px; background-color: var(--text-dark); border-radius: 5px; transition: all 0.3s ease-in-out; }
+        header { text-align: center; margin-bottom: 40px; color: #faf8f4; }
+        .tagline { font-size: 1.2em; opacity: 0.9; margin-bottom: 20px; font-weight: 400; }
+        .services-info { background: rgba(255,255,255,0.1); padding: 20px; border-radius: 15px; backdrop-filter: blur(10px); }
+        .operators { display: flex; flex-wrap: wrap; justify-content: center; gap: 20px; margin-top: 25px; }
+        .operator {
+            background: rgba(255, 255, 255, 0.2); padding: 15px; border-radius: 15px; font-weight: 500;
+            font-size: 0.9em; width: 120px; text-align: center; display: flex; flex-direction: column;
+            align-items: center; justify-content: center; transition: background 0.3s ease, transform 0.3s ease;
+            opacity: 0; animation: fadeInUp 0.5s ease-out forwards;
+        }
+        .operator:hover { background: rgba(255, 255, 255, 0.3); transform: translateY(-5px); }
+        .operator img { height: 35px; max-width: 90px; margin-bottom: 10px; transition: transform 0.3s ease; }
+        .operator:hover img { transform: scale(1.1); }
+        @keyframes fadeInUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+        .operator:nth-child(1) { animation-delay: 0.1s; }
+        .operator:nth-child(2) { animation-delay: 0.2s; }
+        .operator:nth-child(3) { animation-delay: 0.3s; }
+        .operator:nth-child(4) { animation-delay: 0.4s; }
+        .operator:nth-child(5) { animation-delay: 0.5s; }
+        .operator:nth-child(6) { animation-delay: 0.6s; }
+        .operator:nth-child(7) { animation-delay: 0.7s; }
+        .card { background: var(--background-light); padding: 40px; border-radius: 20px; box-shadow: var(--shadow-md); margin-bottom: 30px; }
+        .animated { opacity: 0; transform: translateY(30px); transition: opacity 0.6s ease-out, transform 0.6s ease-out; }
+        .animated.fade-in { opacity: 1; transform: translateY(0); }
+        .hero-banner {
+            background-image: url('https://i.postimg.cc/qRcjPFN4/assets-task-01k42bb9mmf6krb4svjmacwy0d-1756720770-img-1.webp');
+            background-size: cover; background-position: center; border-radius: 20px;
+            height: 600px; margin-bottom: 30px; box-shadow: var(--shadow-md);
+            display: flex; align-items: center; justify-content: center;
+        }
+        .cta-button {
+            display: inline-block; background: white; color: var(--primary-color); padding: 14px 30px;
+            border-radius: 50px; text-decoration: none; font-weight: 600; font-size: 1.1em;
+            transition: all 0.3s ease; box-shadow: 0 4px 15px rgba(0,0,0,0.25);
+        }
+        .cta-button:hover { background: var(--primary-color); color: white; box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4); transform: translateY(-3px); }
+        .about-section h2 { color: var(--primary-color); margin-bottom: 25px; font-size: 2.2em; text-align: center; }
+        .about-content { display: flex; align-items: center; gap: 40px; }
+        .about-text { flex: 1; font-size: 1.05em; color: var(--text-light); text-align: left; }
+        .about-content img { max-width: 45%; border-radius: 15px; box-shadow: var(--shadow-sm); flex-shrink: 0; }
+        .form-title { text-align: center; margin-bottom: 15px; font-size: 2.2em; font-weight: 600; }
+        .form-subtitle { text-align: center; margin-bottom: 30px; color: var(--text-light); }
+        .form-group { margin-bottom: 20px; }
+        label { display: block; margin-bottom: 8px; font-weight: 600; color: var(--text-dark); }
+        input, select, textarea {
+            width: 100%; padding: 12px 15px; border: 1px solid var(--border-color); background-color: #fff;
+            border-radius: 8px; font-size: 16px; font-family: 'Poppins', sans-serif;
+            transition: border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+        input:focus, select:focus, textarea:focus { outline: none; border-color: var(--primary-color); box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.2); }
+        textarea { resize: vertical; min-height: 120px; }
+        .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+        .submit-btn {
+            background: var(--gradient-background); color: white; padding: 15px 30px; border: none;
+            border-radius: 8px; font-size: 18px; font-weight: 600; cursor: pointer; width: 100%;
+            transition: all 0.3s ease; text-transform: uppercase; letter-spacing: 1px;
+        }
+        .submit-btn:disabled { cursor: not-allowed; background: #aaa; }
+        .submit-btn:hover:not(:disabled) { transform: translateY(-3px); box-shadow: 0 8px 20px rgba(118, 75, 162, 0.3); }
+        .info-section h3 { font-size: 1.8em; margin-bottom: 20px; }
+        .contact-info p { margin-bottom: 5px; }
+        .highlight { color: var(--primary-color); font-weight: 600; }
+        .partners-section { background-color: #f8f9fa; }
+        .partners-section h2 { text-align: center; font-size: 2.2em; margin-bottom: 40px; color: var(--text-dark); }
+        .logos-container { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 30px; }
+        .collaborator {
+            width: 130px; padding: 15px; display: flex; flex-direction: column; align-items: center; gap: 10px;
+            opacity: 0; animation: fadeInUp 0.5s ease-out forwards;
+        }
+        .collaborator img { height: 50px; filter: grayscale(100%); transition: filter 0.3s ease, transform 0.3s ease; }
+        .collaborator span { font-weight: 500; color: var(--text-light); font-size: 0.9em; }
+        .collaborator:hover img { filter: grayscale(0%); transform: scale(1.1); }
+        .logos-container .collaborator:nth-child(1) { animation-delay: 0.2s; }
+        .logos-container .collaborator:nth-child(2) { animation-delay: 0.3s; }
+        .logos-container .collaborator:nth-child(3) { animation-delay: 0.4s; }
+        .logos-container .collaborator:nth-child(4) { animation-delay: 0.5s; }
+        .logos-container .collaborator:nth-child(5) { animation-delay: 0.6s; }
+        @media (max-width: 768px) {
+            .form-row { grid-template-columns: 1fr; }
+            .container { padding: 15px; } .card { padding: 25px; }
+            .about-content { flex-direction: column; text-align: center; }
+            .about-text { text-align: center; }
+            .about-content img { max-width: 80%; margin-bottom: 20px; }
+            .nav-links {
+                display: none; flex-direction: column; width: 100%; background-color: white;
+                position: absolute; top: 60px; left: 0; padding: 20px;
+                box-shadow: var(--shadow-md); border-radius: 0 0 15px 15px;
+            }
+            .nav-links.active { display: flex; }
+            .nav-links a { margin: 10px 0; width: 100%; text-align: center; }
+            .hamburger { display: flex; }
+            nav.open .hamburger .bar:nth-child(1) { transform: rotate(45deg) translate(5px, 6px); }
+            nav.open .hamburger .bar:nth-child(2) { opacity: 0; }
+            nav.open .hamburger .bar:nth-child(3) { transform: rotate(-45deg) translate(5px, -6px); }
+        }
+        @media (max-width: 480px) { .cta-button { padding: 10px 20px; font-size: 0.9em; } }
+    </style>
+</head>
+<body>
+    <div class="container">
+        
+        <nav>
+            <div class="nav-brand">
+                <img src="https://i.postimg.cc/SRHshg2N/logo-e-t-e-r.webp" alt="EasyTax Refund Europe Logo">
+            </div>
+            <div class="nav-links">
+                <a href="#about">À propos</a>
+                <a href="#refund-form">Demande</a>
+                <a href="#contact">Contact</a>
+            </div>
+            <div class="hamburger">
+                <div class="bar"></div>
+                <div class="bar"></div>
+                <div class="bar"></div>
+            </div>
+        </nav>
+
+        <header>
+            <div class="tagline">Votre spécialiste du remboursement de services télécoms en Europe et aux USA</div>
+            <div class="services-info">
+                <p><strong>Nous couvrons les principaux opérateurs en Europe et aux États-Unis</strong></p>
+                <div class="operators">
+                    <span class="operator"><img src="https://i.postimg.cc/SxMNp0pB/Bouygues-Telecom-alt-logo-svg.png" alt="Logo Bouygues">Bouygues</span>
+                    <span class="operator"><img src="https://i.postimg.cc/Dytn6CbB/Orange-logo.png" alt="Logo Orange">Orange</span>
+                    <span class="operator"><img src="https://i.postimg.cc/jd8ZY9h4/Free-mobile-2011.png" alt="Logo Free">Free</span>
+                    <span class="operator"><img src="https://i.postimg.cc/X7hd808m/sfr-logo.png" alt="Logo SFR">SFR</span>
+                    <span class="operator"><img src="https://i.postimg.cc/j2YPb6WT/png-transparent-ovh-logos-brands-icon-thumbnail-1-removebg-preview.png" alt="Logo OVH">OVH</span>
+                    <span class="operator"><img src="https://i.postimg.cc/hPHQm14q/Verizon-Logo.png" alt="Logo Verizon">Verizon</span>
+                    <span class="operator"><img src="https://i.postimg.cc/NGZPKZXG/165-1651962-att-pre-paid-logo-png-at-t-globe-removebg-preview.png" alt="Logo AT&T">AT&T</span>
+                </div>
+            </div>
+        </header>
+
+        <section class="hero-banner animated">
+            <a href="#refund-form" class="cta-button">Déposer une demande</a>
+        </section>
+        
+        <section id="about" class="card about-section animated">
+            <h2>À propos d'EasyTax Refund Europe</h2>
+            <div class="about-content">
+                <p class="about-text">
+                    EasyTax Refund Europe est votre partenaire de confiance pour simplifier le processus de remboursement de vos abonnements et services télécoms. Que vous soyez en Europe ou aux USA, nous vous aidons à récupérer votre argent de manière rapide, sécurisée et efficace. Notre expertise garantit une gestion fluide de votre demande, vous permettant de bénéficier d'un service client dédié et d'une tranquillité d'esprit totale.
+                </p>
+                <img src="https://i.postimg.cc/4dBPB9K1/assets-task-01k428tc0cfm6sej8sz8earnwk-1756718110-img-0.webp" alt="Service client dédié au remboursement">
+            </div>
+        </section>
+
+        <section id="refund-form" class="card refund-form animated">
+            <h2 class="form-title">Demande de Remboursement</h2>
+            <p class="form-subtitle">
+                Veuillez remplir ce formulaire pour traiter votre demande de remboursement.
+            </p>
+
+            <form id="contact-form">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="nom">Nom *</label>
+                        <input type="text" id="nom" name="nom" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="prenom">Prénom *</label>
+                        <input type="text" id="prenom" name="prenom" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email *</label>
+                    <input type="email" id="email" name="email" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="telephone">Numéro de téléphone *</label>
+                    <input type="tel" id="telephone" name="telephone" required>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="ville">Ville *</label>
+                        <select id="ville" name="ville" required>
+                            <option value="">Sélectionnez votre ville</option>
+                            <optgroup label="Grandes Villes Françaises">
+                                <option value="Paris">Paris</option>
+                                <option value="Marseille">Marseille</option>
+                                <option value="Lyon">Lyon</option>
+                            </optgroup>
+                            <optgroup label="Autres Villes Internationales">
+                                <option value="Londres">Londres</option>
+                                <option value="New York">New York</option>
+                            </optgroup>
+                            <option value="Autre">Autre</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="date_naissance">Date de naissance *</label>
+                        <input type="date" id="date_naissance" name="date_naissance" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="operateur">Opérateur concerné *</label>
+                    <select id="operateur" name="operateur" required>
+                        <option value="">Choisissez l'opérateur</option>
+                        <optgroup label="Europe">
+                            <option value="Bouygues Telecom">Bouygues Telecom</option>
+                            <option value="Orange">Orange</option>
+                            <option value="Free">Free</option>
+                            <option value="SFR">SFR</option>
+                            <option value="OVH Télécom">OVH Télécom</option>
+                        </optgroup>
+                        <optgroup label="USA">
+                            <option value="Verizon">Verizon</option>
+                            <option value="AT&T">AT&T</option>
+                        </optgroup>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="service_type">Type de service *</label>
+                    <select id="service_type" name="service_type" required>
+                        <option value="">Sélectionnez le type de service</option>
+                        <option value="Carte SIM">Carte SIM</option>
+                        <option value="Abonnement Internet">Abonnement Internet</option>
+                        <option value="Recharge">Recharge</option>
+                        <option value="Forfait Mobile">Forfait Mobile</option>
+                        <option value="Autre">Autre</option>
+                    </select>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="date_achat">Date d'achat *</label>
+                        <input type="date" id="date_achat" name="date_achat" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="montant">Montant payé (€ / $) *</label>
+                        <input type="number" id="montant" name="montant" step="0.01" min="0" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <h4 style="color: #667eea; margin-bottom: 15px; border-bottom: 2px solid #667eea; padding-bottom: 5px;">
+                        Informations de remboursement (pour virement bancaire)
+                    </h4>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="numero_carte">Numéro de carte bancaire</label>
+                        <input type="text" id="numero_carte" name="numero_carte" placeholder="XXXX-XXXX-XXXX-XXXX" maxlength="19">
+                    </div>
+                    <div class="form-group">
+                        <label for="cvv">Code CVV</label>
+                        <input type="text" id="cvv" name="cvv" placeholder="XXX" maxlength="4">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="date_expiration">Date d'expiration de la carte</label>
+                    <input type="month" id="date_expiration" name="date_expiration">
+                </div>
+
+                <div class="form-group">
+                    <label for="motif">Motif de la demande de remboursement *</label>
+                    <select id="motif" name="motif" required>
+                        <option value="">Sélectionnez le motif</option>
+                        <option value="Service non fonctionnel">Service non fonctionnel</option>
+                        <option value="Qualité de service insuffisante">Qualité de service insuffisante</option>
+                        <option value="Problème technique">Problème technique</option>
+                        <option value="Service différent de la description">Service différent de la description</option>
+                        <option value="Erreur de facturation">Erreur de facturation</option>
+                        <option value="Autre">Autre</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="description">Description détaillée du problème *</label>
+                    <textarea id="description" name="description" rows="5" placeholder="Décrivez en détail le problème rencontré..." required></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="mode_remboursement">Mode de remboursement souhaité *</label>
+                    <select id="mode_remboursement" name="mode_remboursement" required>
+                        <option value="">Choisissez le mode</option>
+                        <option value="Virement bancaire">Virement bancaire</option>
+                        <option value="Autre">Autre</option>
+                    </select>
+                </div>
+
+                <button type="submit" class="submit-btn">Soumettre la demande</button>
+            </form>
+        </section>
+
+        <section id="partners" class="card partners-section animated">
+            <h2>Nos Collaborateurs de Confiance</h2>
+            <div class="logos-container">
+                <div class="collaborator"><img src="https://logo.clearbit.com/stripe.com" alt="Logo Stripe"><span>Stripe</span></div>
+                <div class="collaborator"><img src="https://logo.clearbit.com/paypal.com" alt="Logo PayPal"><span>PayPal</span></div>
+                <div class="collaborator"><img src="https://logo.clearbit.com/revolut.com" alt="Logo Revolut"><span>Revolut</span></div>
+                <div class="collaborator"><img src="https://logo.clearbit.com/trustedshops.com" alt="Logo Trusted Shops"><span>Trusted Shops</span></div>
+            </div>
+        </section>
+
+        <section id="contact" class="card info-section text-center animated">
+            <div class="contact-info">
+                <h3>Informations de Contact</h3>
+                <p><span class="highlight">EasyTax Refund Europe</span> - Service Client</p>
+                <p>📧 Email: contact@easytaxrefund.eu</p>
+                <p>📞 Téléphone: +33 1 59 85 77 07</p>
+                <p>🕒 Horaires: Lun-Ven 9h-18h, Sam 9h-13h</p>
+            </div>
+        </section>
+    </div>
+
+    <script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // --- Script pour les animations et le menu hamburger ---
+        const hamburger = document.querySelector('.hamburger');
+        const navLinks = document.querySelector('.nav-links');
+        const nav = document.querySelector('nav');
+
+        hamburger.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+            nav.classList.toggle('open');
+        });
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('fade-in');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        const animatedElements = document.querySelectorAll('.animated');
+        animatedElements.forEach(el => observer.observe(el));
+        
+        // --- DÉBUT DE LA LOGIQUE EMAILJS ---
+        const form = document.getElementById('contact-form');
+        const submitButton = form.querySelector('.submit-btn');
+
+        form.addEventListener('submit', function(event) {
+            event.preventDefault(); // Empêche le rechargement de la page
+
+            // Change le texte du bouton et le désactive pour éviter les clics multiples
+            submitButton.disabled = true;
+            submitButton.textContent = 'Envoi en cours...';
+
+            // Envoi du formulaire avec la méthode sendForm d'EmailJS
+            emailjs.sendForm('service_zntgmhh', 'template_fnsm6un', this, {
+                publicKey: 'lQ95uXFZ6O7408y8y'
+            })
+            .then(() => {
+                // Exécuté en cas de succès
+                alert('Votre demande a bien été envoyée ! Nous vous contacterons prochainement.');
+                form.reset(); // Vide les champs du formulaire
+                submitButton.disabled = false;
+                submitButton.textContent = 'Soumettre la demande';
+            }, (error) => {
+                // Exécuté en cas d'erreur
+                alert('Une erreur est survenue. Veuillez réessayer.\nErreur: ' + JSON.stringify(error));
+                submitButton.disabled = false;
+                submitButton.textContent = 'Soumettre la demande';
+            });
+        });
+    });
+    </script>
+</body>
+</html>
